@@ -187,17 +187,30 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        <?php
+                                        include '../db.php';
+                                        $no = 1;
+                                        $data = mysqli_query($koneksi,"select * from akademik");
+                                        while($d = mysqli_fetch_array($data)){
+   
+   
+                                        echo $d['nama'];
+                                        ?> 
                                         <tr>
-                                            <td>1</td>
-                                            <td>dapruyy</td>
-                                            <td>3232324</td>
-                                            <td>dapruyy@gmail.com</td>
-                                            <td>waria</td>
-                                            <td>
-                                                <a href="editsiswa.php" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
-                                                <button href="" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
-                                            </td>
+                                            <th><?php echo $no++; ?></th>
+                                            <th><?php echo $d['nama'] ?></th>
+                                            <th><?php echo $d['nisn'] ?></th>
+                                            <th><?php echo $d['email'] ?></th>
+                                            <th><?php echo $d['jk'] ?></th>
+
+                                            <th>
+                                                <a href="#" class="btn btn-success">Edit</a>
+                                                <a href="#" class="btn btn-danger">Hapus</a>
+                                            </th>
                                         </tr>
+                                        <?php
+                                        }
+                                        ?>
                                     </tbody>
                                 </table>
                             </div>
